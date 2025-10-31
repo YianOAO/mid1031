@@ -64,6 +64,12 @@ def overview_student():
 botton_overview = tk.Button(root, text='Overview', command=overview_student)
 botton_overview.pack(pady=25)
 
-print ('hello software')
+def delete_students():
+    students_id = entry_id.get()
+    cursor.execute('SELECT * form DB_student where db_student = ?',(student_id))
+    delete = cursor.fetchall()
+    cursor.execute('DELETE from DB_student where db_student = ?',(student_id))
+    print ('Following row is delete:',delete)
+    conn.commit()
 
 root.mainloop() #must be put to the end of programming code
